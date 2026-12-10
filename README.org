@@ -25,6 +25,8 @@ libhidapi-dev libudev-dev~, and on darwin you can use ~brew install hidapi~.
 go install github.com/kelvie/gbmonctl@latest
 #+end_src
 
+To build a Windows executable from a checkout, run ~go build -o gbmonctl.exe .~.
+
 ** Mac specific steps:
 On Mac, you might run into an error like this when running the above command:
 
@@ -52,7 +54,7 @@ CGO_CFLAGS='-I/opt/homebrew/Cellar/hidapi/0.12.0/include' CGO_LDFLAGS='-L/opt/ho
 
 #+begin_example
 ~ ~/go/bin/gbmonctl
-ERROR: -prop or -propNum is required
+ERROR: -input, -prop, -propNum, or `set` is required
 
 Usage of gbmonctl:
   -n    Dry run: test commands and print instead
@@ -64,7 +66,7 @@ Usage of gbmonctl:
                 low-blue-light (0-10)
                         Blue light reduction. 0 means no reduction.
                 selected-input (0-3)
-                        Gigabyte source selector: 0 HDMI 1, 1 HDMI 2, 2 DisplayPort. USB-C=3 is unverified on M32Q.
+                        Gigabyte selector: 0 HDMI 1, 1 HDMI 2, 2 DisplayPort. USB-C=3 is unverified on M32Q.
                 kvm-switch (0-1)
                         Switch KVM to device 0 or 1
                 colour-mode (0-3)
@@ -77,17 +79,33 @@ Usage of gbmonctl:
                         Blue value -- only works if colour-mode is set to 3
   -propNum uint
         Property number to set instead of -prop
+  -input string
+        Switch input by name: hdmi1, hdmi2, displayport, or usb-c
   -val int
         Value to set property to (default -1)
 
 #+end_example
 
+The short setter form accepts a property and value directly. It also accepts
+named values for inputs and several enum settings:
+#+begin_src sh
+gbmonctl set brightness 50
+gbmonctl set input hdmi2
+gbmonctl set colour-mode warm
+gbmonctl set -n brightness 50
+#+end_src
+
+The original ~-prop/-val~, ~-input~, and ~-propNum/-val~ forms remain available.
+
 Examples:
 #+begin_src sh
-# Switch to HDMI 2 using the existing property setter
-gbmonctl -prop selected-input -val 1
+# Switch to HDMI 2
+gbmonctl -input hdmi2
 
 # Set brightness to 50
+gbmonctl set brightness 50
+
+# The original flag form still works
 gbmonctl -prop brightness -val 50
 
 # Set contrast to 50
