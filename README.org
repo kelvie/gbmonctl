@@ -63,6 +63,8 @@ Usage of gbmonctl:
                 sharpness (0-10)
                 low-blue-light (0-10)
                         Blue light reduction. 0 means no reduction.
+                selected-input (0-3)
+                        Gigabyte source selector: 0 HDMI 1, 1 HDMI 2, 2 DisplayPort. USB-C=3 is unverified on M32Q.
                 kvm-switch (0-1)
                         Switch KVM to device 0 or 1
                 colour-mode (0-3)
@@ -82,6 +84,9 @@ Usage of gbmonctl:
 
 Examples:
 #+begin_src sh
+# Switch to HDMI 2 using the existing property setter
+gbmonctl -prop selected-input -val 1
+
 # Set brightness to 50
 gbmonctl -prop brightness -val 50
 

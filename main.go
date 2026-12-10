@@ -64,6 +64,13 @@ func main() {
 			Value:       0xe00b,
 		},
 		{
+			Name:        "selected-input",
+			Description: "Gigabyte source selector: 0 HDMI 1, 1 HDMI 2, 2 DisplayPort. USB-C=3 is unverified on M32Q.",
+			Min:         0,
+			Max:         3,
+			Value:       0xe02d, // OSD Sidekick's vendor-specific selected-input setting.
+		},
+		{
 			Name:  "kvm-switch",
 			Description: "Switch KVM to device 0 or 1",
 			Min:   0,
