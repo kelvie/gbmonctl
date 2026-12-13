@@ -16,8 +16,8 @@ type Property struct {
 	Value       uint16
 }
 
-func main() {
-	properties := []Property{
+func defaultProperties() []Property {
+	return []Property{
 		{
 			Name:  "brightness",
 			Min:   0,
@@ -148,7 +148,10 @@ func main() {
 			Value:       0xe026,
 		},
 	}
+}
 
+func main() {
+	properties := defaultProperties()
 	propMap := make(map[string]Property)
 	propHelp := []string{}
 	for _, p := range properties {

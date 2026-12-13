@@ -225,6 +225,14 @@ func writeProperty(code, value uint16, dryRun bool) error {
 		return nil
 	}
 
+	if err := sendPropertyReport(code, buf); err != nil {
+		return err
+	}
+	log.Printf("Property %#x set to %d.", code, value)
+	return nil
+}
+
+var sendPropertyReport = func(code uint16, buf []byte) error {
 	if err := hid.Init(); err != nil {
 		return fmt.Errorf("initialize HID: %w", err)
 	}
@@ -239,6 +247,5 @@ func writeProperty(code, value uint16, dryRun bool) error {
 	if _, err := dev.Write(buf); err != nil {
 		return fmt.Errorf("send property %#x: %w", code, err)
 	}
-	log.Printf("Property %#x set to %d.", code, value)
 	return nil
 }
